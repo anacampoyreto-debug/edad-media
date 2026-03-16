@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plantilla Maestra · App Educativa Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <p class="eyebrow">Plantilla reutilizable</p>
+        <h1>App Educativa Pro</h1>
+        <p class="brand-copy">Lista para GitHub Pages, móvil y escritorio.</p>
+      </div>
+
+      <nav class="nav" aria-label="Menú principal">
+        <button class="nav-btn active" data-section="inicio">Inicio</button>
+        <button class="nav-btn" data-section="esquema-general">Esquema general</button>
+        <button class="nav-btn" data-section="bloques">Bloques</button>
+        <button class="nav-btn" data-section="cuaderno">Cuaderno</button>
+        <button class="nav-btn" data-section="practica">Práctica</button>
+        <button class="nav-btn" data-section="modo-examen">Modo examen</button>
+        <button class="nav-btn" data-section="errores">Errores</button>
+        <button class="nav-btn" data-section="quiz-final">Quiz final</button>
+        <button class="nav-btn" data-section="estadisticas">Estadísticas</button>
+        <button class="nav-btn" data-section="repaso">Repaso inteligente</button>
+      </nav>
+
+      <div class="sidebar-card compact">
+        <p class="sidebar-title">Progreso global</p>
+        <div class="progress-line"><span id="global-progress-bar"></span></div>
+        <p id="global-progress-text">0% completado</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">☰</button>
+        <div>
+          <p class="eyebrow">Modo plantilla</p>
+          <h2 id="screen-title">Inicio</h2>
+        </div>
+        <button class="ghost-btn" id="reset-progress-btn">Reiniciar progreso</button>
+      </header>
+
+      <section id="inicio" class="screen active">
+        <div class="hero card parchment">
+          <div>
+            <p class="eyebrow">Objetivo</p>
+            <h3 id="app-title">Plantilla maestra de app educativa</h3>
+            <p id="app-description"></p>
+          </div>
+          <div class="hero-actions">
+            <button class="primary-btn" data-jump="bloques">Empezar por bloques</button>
+            <button class="secondary-btn" data-jump="modo-examen">Ver modo examen</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>Estructura lista</h3>
+            <ul class="clean-list" id="structure-list"></ul>
+          </article>
+          <article class="card">
+            <h3>Qué trae esta versión pro</h3>
+            <ul class="clean-list">
+              <li>Modo examen separado de la práctica.</li>
+              <li>Preguntas cortas con corrección por palabras clave.</li>
+              <li>Modelo para copiar y responder guiado.</li>
+              <li>Selector de errores con explicación.</li>
+              <li>Repaso inteligente y estadísticas persistentes.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="esquema-general" class="screen">
+        <div class="card parchment">
+          <h3>Esquema general del tema</h3>
+          <div id="general-outline"></div>
+        </div>
+      </section>
+
+      <section id="bloques" class="screen">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Aprendizaje por partes</p>
+            <h3>Bloques del tema</h3>
+          </div>
+          <select id="block-selector" class="select"></select>
+        </div>
+
+        <div id="block-detail"></div>
+      </section>
+
+      <section id="cuaderno" class="screen">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Trabajo activo</p>
+            <h3>Cuaderno del alumnado</h3>
+          </div>
+          <select id="notebook-block-selector" class="select"></select>
+        </div>
+        <div id="notebook-panel"></div>
+      </section>
+
+      <section id="practica" class="screen">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Práctica con corrección inmediata</p>
+            <h3>Quiz por bloques + preguntas cortas</h3>
+          </div>
+          <select id="practice-block-selector" class="select"></select>
+        </div>
+        <div id="practice-panel"></div>
+      </section>
+
+      <section id="modo-examen" class="screen">
+        <div class="card parchment">
+          <h3>Modo examen</h3>
+          <p>Sin pistas, sin corrección inmediata y con nota final. Puedes lanzar examen por bloque o simulacro global.</p>
+          <div class="exam-controls">
+            <select id="exam-type" class="select">
+              <option value="block">Examen por bloque</option>
+              <option value="mixed">Simulacro mixto</option>
+            </select>
+            <select id="exam-block-selector" class="select"></select>
+            <button class="primary-btn" id="start-exam-btn">Iniciar examen</button>
+          </div>
+        </div>
+        <div id="exam-panel"></div>
+      </section>
+
+      <section id="errores" class="screen">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Aprender del fallo</p>
+            <h3>Panel de errores</h3>
+          </div>
+        </div>
+        <div id="errors-panel"></div>
+      </section>
+
+      <section id="quiz-final" class="screen">
+        <div class="card parchment">
+          <h3>Quiz final</h3>
+          <p>Mezcla preguntas de todos los bloques. Corrección inmediata, explicación y registro de fallos.</p>
+          <button class="primary-btn" id="start-final-quiz-btn">Generar quiz final</button>
+        </div>
+        <div id="final-quiz-panel"></div>
+      </section>
+
+      <section id="estadisticas" class="screen">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Seguimiento</p>
+            <h3>Estadísticas de aprendizaje</h3>
+          </div>
+        </div>
+        <div id="stats-panel"></div>
+      </section>
+
+      <section id="repaso" class="screen">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Repetición inteligente</p>
+            <h3>Repaso de errores y dudas</h3>
+          </div>
+        </div>
+        <div id="review-panel"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
